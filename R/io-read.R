@@ -480,10 +480,13 @@ pad_feature_annotation <- function(annotation, feature_ids, id_field = NULL, lab
     call. = FALSE
   )
 
+  for (field in intersect(c(id_field, label_field), colnames(annotation))) {
+    annotation[[field]] <- as.character(annotation[[field]])
+  }
   padding <- annotation[rep(NA_integer_, length(missing_ids)), , drop = FALSE]
   rownames(padding) <- missing_ids
   for (field in intersect(c(id_field, label_field), colnames(annotation))) {
-    padding[[field]] <- methods::as(missing_ids, class(annotation[[field]])[1])
+    padding[[field]] <- missing_ids
   }
 
   rbind(annotation, padding)

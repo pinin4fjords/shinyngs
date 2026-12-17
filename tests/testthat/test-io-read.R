@@ -72,3 +72,11 @@ test_that("pad_feature_annotation() works without a label field", {
   expect_equal(padded["g2", "gene_id"], "g2")
   expect_true(is.na(padded["g2", "biotype"]))
 })
+
+test_that("pad_feature_annotation() keeps non-numeric IDs when the ID column is numeric", {
+  annotation <- data.frame(gene_id = 100L, gene_name = "A", row.names = "100")
+
+  expect_warning(padded <- pad_feature_annotation(annotation, c("100", "ENSG9"), "gene_id", "gene_name"), "1 of 2")
+  expect_equal(padded["ENSG9", "gene_id"], "ENSG9")
+  expect_equal(padded["100", "gene_id"], "100")
+})
